@@ -1,0 +1,13 @@
+1. Prerequisites (Install Dependencies)
+You will need Python installed on your system. Open your command prompt or terminal in the project directory (c:\Users\vikram\Pictures\image quality) and run:
+
+pip install fastapi uvicorn opencv-python Pillow numpy
+
+2. Start the Application
+Run the ASGI server (uvicorn) pointing to the app in main.py:
+
+uvicorn main:app --reload
+Note: The --reload flag is optional but recommended as it automatically restarts the server if you make changes to the code.
+
+3. Open the App in Your Browser
+Once the server is running, open your web browser and go to: http://127.0.0.1:8000
