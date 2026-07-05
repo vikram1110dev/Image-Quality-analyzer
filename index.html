@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glows">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Image <span>Analyzer</span></h1>
+            </div>
+            <p class="subtitle">Instantly analyze your image quality, sharpness, lighting, contrast, and noise levels.
+            </p>
+        </header>
+
+        <main class="app-main">
+            <!-- Upload Panel -->
+            <section class="panel upload-panel" id="dropZone">
+                <div class="upload-content">
+                    <div class="icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="upload-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h2>Drag & Drop Image</h2>
+                    <p>Supports PNG, JPG, JPEG, WebP</p>
+                    <label for="fileInput" class="btn-primary">Browse Files</label>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+            </section>
+
+            <!-- Results Panel (Initially hidden, dynamic reveal) -->
+            <section class="panel results-panel hidden" id="resultsPanel">
+                <div class="results-layout">
+                    <!-- Left: Preview & Overall Score -->
+                    <div class="results-left">
+                        <div class="image-preview-container">
+                            <img id="previewImage" src="" alt="Analyzed image preview">
+                            <div class="image-dimensions" id="dimensionsBadge">1920x1080</div>
+                        </div>
+
+                        <div class="overall-score-card">
+                            <div class="circular-progress-container">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring__background" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                    <circle class="progress-ring__circle" id="scoreRing" stroke="url(#scoreGradient)"
+                                        stroke-width="12" stroke-linecap="round" fill="transparent" r="70" cx="80"
+                                        cy="80" />
+                                    <defs>
+                                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#4f46e5" />
+                                            <stop offset="100%" stop-color="#06b6d4" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="score-text">
+                                    <span class="score-num" id="overallScore">0</span>
+                                    <span class="score-label">SCORE</span>
+                                </div>
+                            </div>
+                            <div class="quality-badge-container">
+                                <span class="badge" id="qualityLabel">Excellent</span>
+                            </div>
+                        </div>
+
+                        <button class="btn-secondary" id="resetBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="icon-small">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                            Analyze Another Image
+                        </button>
+                    </div>
+
+                    <!-- Right: Detailed Breakdown & Feedback -->
+                    <div class="results-right">
+                        <h2>Detailed Analysis</h2>
+
+                        <!-- Metric progress bars -->
+                        <div class="metrics-grid">
+                            <!-- Sharpness -->
+                            <div class="metric-item">
+                                <div class="metric-info">
+                                    <span class="metric-name">Sharpness / Focus</span>
+                                    <span class="metric-value" id="sharpnessVal">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="sharpnessBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Exposure -->
+                            <div class="metric-item">
+                                <div class="metric-info">
+                                    <span class="metric-name">Lighting / Exposure</span>
+                                    <span class="metric-value" id="brightnessVal">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="brightnessBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Contrast -->
+                            <div class="metric-item">
+                                <div class="metric-info">
+                                    <span class="metric-name">Color Contrast</span>
+                                    <span class="metric-value" id="contrastVal">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="contrastBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Noise -->
+                            <div class="metric-item">
+                                <div class="metric-info">
+                                    <span class="metric-name">Image Clarity / Low Noise</span>
+                                    <span class="metric-value" id="noiseVal">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="noiseBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback section -->
+                        <div class="feedback-section">
+                            <h3>Key Findings & Feedback</h3>
+                            <div class="feedback-list" id="feedbackList">
+                                <!-- Dynamic comments inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading overlay -->
+            <div class="loader-overlay hidden" id="loaderOverlay">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <p>Analyzing quality metrics...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Built with Python, FastAPI, and OpenCV. Processing is done locally and securely.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
